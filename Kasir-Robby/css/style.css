@@ -1,0 +1,258 @@
+:root {
+    --primary: #3A8DFF;      /* Warna utama biru yang lebih estetik */
+    --light: #F7FAFF;        /* Warna latar belakang yang lebih terang dan bersih */
+    --dark: #2D3748;         /* Warna gelap untuk teks dan elemen penting */
+    --danger: #FF5733;       /* Warna merah untuk tombol bahaya */
+    --success: #2BB673;      /* Warna hijau untuk tombol sukses */
+    --border-radius: 8px;    /* Menambahkan border-radius untuk sudut lebih halus */
+}
+
+/* Global Styles */
+body {
+    font-family: 'poppins', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 250px;
+    height: 100vh;
+    background-color: var(--light);
+    padding: 20px 10px;
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+    z-index: 999;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 1.1rem;
+    padding: 10px;
+    display: block;
+    border-radius: var(--border-radius);
+    margin-bottom: 10px;
+    transition: background 0.3s;
+}
+
+.sidebar a:hover {
+    background-color: var(--primary);
+    color: white;
+}
+
+.sidebar .nav-link:hover {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar img {
+    border-radius: 50%;
+    border: 2px solid #0d6efd;
+}
+
+
+
+/* Content */
+.content {
+    margin-left: 250px;
+    transition: margin-left 0.3s ease;
+    padding: 20px;
+}
+
+@media (max-width: 991px) {
+    .sidebar {
+        transform: translateX(-250px);
+    }
+    .sidebar.open {
+        transform: translateX(0);
+    }
+    .content {
+        margin-left: 0;
+    }
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--light);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    padding: 10px 20px;
+}
+
+.navbar .nav-link {
+    color: var(--dark);
+    padding: 8px 15px;
+    font-weight: 600;
+    border-radius: var(--border-radius);
+    transition: background-color 0.3s;
+}
+
+.navbar .nav-link:hover {
+    background-color: var(--primary);
+    color: white;
+}
+
+.navbar .btn-outline-danger {
+    border-radius: var(--border-radius);
+    color: var(--danger);
+    transition: background 0.3s;
+}
+
+.navbar .btn-outline-danger:hover {
+    background-color: var(--danger);
+    color: white;
+}
+
+/* Table */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    border-radius: var(--border-radius);
+}
+
+.table thead {
+    background-color: var(--primary);
+    color: white;
+}
+
+.table th,
+.table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.table tr:hover {
+    background-color: #f9f9f9;
+}
+
+.table .btn {
+    padding: 5px 10px;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    transition: background 0.3s;
+}
+
+.table .btn-warning {
+    background-color: #FFB84D;
+    color: white;
+}
+
+.table .btn-warning:hover {
+    background-color: #ff9933;
+}
+
+.table .btn-danger {
+    background-color: var(--danger);
+    color: white;
+}
+
+.table .btn-danger:hover {
+    background-color: #cc402f;
+}
+
+/* Modal */
+.modal-content {
+    border-radius: var(--border-radius);
+    padding: 20px;
+    border: 1px solid #ddd;
+}
+
+.modal-header {
+    background-color: var(--light);
+    border-bottom: 1px solid #ddd;
+    color: var(--dark);
+}
+
+/* Footer */
+.footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: var(--light);
+    padding: 15px;
+    text-align: center;
+    color: var(--dark);
+    font-size: 0.9rem;
+}
+
+.footer a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #888;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #555;
+}
+
+/* Back to Top Button */
+.back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--primary);
+    color: white;
+    border-radius: 50%;
+    padding: 10px;
+    display: none;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: opacity 0.3s ease;
+}
+
+.back-to-top.show {
+    display: block;
+}
+
+.back-to-top:hover {
+    background-color: #0078e6;
+}
+
+/* Spinner */
+#spinner {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease-out, visibility 0s linear 0.5s;
+    z-index: 99999;
+}
+
+#spinner.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Input Search */
+#searchInput {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    width: 100%;
+    margin-top: 10px;
+}
+
+#searchInput:focus {
+    outline: none;
+    border-color: var(--primary);
+}
